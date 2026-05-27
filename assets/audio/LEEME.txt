@@ -1,0 +1,21 @@
+SONIDOS RÁPIDOS (opcional)
+======================
+
+El juego ya usa sonidos Kenney por internet (no tienes que hacer nada).
+
+Si más adelante quieres los tuyos:
+1. Descarga UN solo pack: https://kenney.nl/assets/impact-sounds
+2. Copia los .ogg a:
+   assets/audio/sfx/
+3. Nombra así (el juego los detecta solo):
+   sword_slash.ogg      -> espada
+   sword_hit.ogg        -> golpe espada
+   umbra_enter.ogg      -> entrada Umbra
+   boss_enter.ogg       -> jefe
+   title_sting.ogg      -> título UMBRA
+   jump.ogg / land.ogg  -> Kael
+   bolt.ogg             -> bastón
+   music_menu.ogg       -> menú (loop)
+   music_battle.ogg     -> combate (loop)
+
+No hace falta buscar 50 sonidos: con 8-10 archivos basta.
