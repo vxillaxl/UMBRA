@@ -1,0 +1,154 @@
+/* HUD HTML del tutorial — capa sobre el canvas */
+#tutorial-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  font-family: "Cinzel", serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#tutorial-hud.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tutorial-hud__frame {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: min(560px, calc(100vw - 28px));
+  padding: 18px 22px 20px;
+  background: linear-gradient(135deg, rgba(12, 8, 20, 0.92) 0%, rgba(28, 18, 36, 0.88) 100%);
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 0 40px rgba(212, 175, 55, 0.12),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.tutorial-hud__frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+}
+
+.tutorial-hud__badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #9a8068;
+  margin-bottom: 6px;
+}
+
+.tutorial-hud__title {
+  margin: 0 0 8px;
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: #d4af37;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+.tutorial-hud__hint {
+  margin: 0;
+  font-size: clamp(13px, 1.6vw, 15px);
+  line-height: 1.55;
+  color: #e8dcc8;
+}
+
+.tutorial-hud__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tutorial-hud__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1208;
+  background: linear-gradient(180deg, #e8d4a0 0%, #c9a84c 100%);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 #6b5348;
+}
+
+.tutorial-hud__key--mouse {
+  min-width: 52px;
+  font-size: 12px;
+}
+
+.tutorial-hud__progress {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tutorial-hud__gem {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(60, 50, 70, 0.8);
+  border: 2px solid rgba(120, 100, 80, 0.5);
+  transition: all 0.4s ease;
+}
+
+.tutorial-hud__gem.is-done {
+  background: radial-gradient(circle at 30% 30%, #ffe8a0, #d4af37);
+  border-color: #ffd87a;
+  box-shadow: 0 0 12px rgba(255, 216, 122, 0.6);
+}
+
+.tutorial-hud__step {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #7a7068;
+}
+
+#tutorial-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.88);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#tutorial-intro.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tutorial-intro__text {
+  max-width: 720px;
+  padding: 2rem;
+  text-align: center;
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(22px, 4vw, 36px);
+  color: #d4af37;
+  line-height: 1.45;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+}
+
+.tutorial-intro__sub {
+  display: block;
+  margin-top: 1rem;
+  font-family: "Cinzel", serif;
+  font-size: clamp(14px, 2vw, 18px);
+  color: #a89880;
+  font-weight: 400;
+}
