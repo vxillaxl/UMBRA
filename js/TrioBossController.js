@@ -223,12 +223,9 @@ const TrioBossController = {
     if (!b || !scene.fairyBossBarFill) return;
     const pct = Math.max(0, b.hp / b.maxHp);
     scene.fairyBossBarFill.setSize(Math.max(4, 334 * pct), 16);
-    const dizzy = scene.time.now < b.dizzyUntil;
     const label = bossCfg.barLabel ?? "Trío";
-    scene.fairyBossBarText.setText(
-      dizzy ? `¡ATURDIDOS! — ${Math.ceil(b.hp)} / ${b.maxHp}` : `${label} — ${Math.ceil(b.hp)} / ${b.maxHp}`
-    );
-    scene.fairyBossBarFill.setFillStyle(dizzy ? 0x88ffaa : bossCfg.barColor ?? 0xcc66ff);
+    scene.fairyBossBarText.setText(`${label} — ${Math.ceil(b.hp)} / ${b.maxHp}`);
+    scene.fairyBossBarFill.setFillStyle(bossCfg.barColor ?? 0xcc66ff);
   },
 
   damage(scene, amount = 1) {
@@ -236,7 +233,6 @@ const TrioBossController = {
     if (!b || b.hp <= 0) return false;
 
     b.hp -= amount;
-    b.hitsInPhase += 1;
 
     b.parts.forEach((p) => {
       if (p.defeated) return;
@@ -255,16 +251,6 @@ const TrioBossController = {
       b.phase3 = true;
       scene.showBanner(bossCfg.phase3Banner ?? "¡FASE III!", 0xff44aa);
       b.nextAttackAt = scene.time.now + 500;
-    }
-
-    if (b.hitsInPhase >= this.HITS_TO_DIZZY && scene.time.now >= b.dizzyUntil) {
-      b.hitsInPhase = 0;
-      b.dizzyUntil = scene.time.now + this.DIZZY_MS;
-      scene.showBanner(this.cfg(scene).dizzyBanner ?? "¡EL TRÍO SE MAREA!", 0xa8f0ff);
-      b.parts.forEach((p) => {
-        p.stunnedMs = this.DIZZY_MS;
-        p.playIdle();
-      });
     }
 
     this.syncBar(scene);
@@ -301,7 +287,7 @@ const TrioBossController = {
 
     this.updateMovement(scene, time, delta);
 
-    if (time >= b.dizzyUntil && time >= b.nextAttackAt) {
+    if (time >= b.nextAttackAt) {
       this.pickAndRunAttack(scene);
       let interval = this.ATTACK_INTERVAL_MS;
       if (b.phase3) interval = 1900;
